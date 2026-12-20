@@ -1,0 +1,37 @@
+{
+  "name": "watchalong-cut",
+  "version": "0.1.0",
+  "description": "AI-driven watch-along and film/TV breakdown editing skill + zero-drift Split-Master FFmpeg pipeline.",
+  "author": {
+    "name": "rzr002"
+  },
+  "homepage": "https://github.com/rzr002/watchalong-cut",
+  "repository": "https://github.com/rzr002/watchalong-cut",
+  "license": "MIT",
+  "keywords": [
+    "video-editing",
+    "ffmpeg",
+    "watch-along",
+    "film-breakdown",
+    "apple-silicon",
+    "qwen3-tts"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "watchalong-cut",
+    "shortDescription": "Zero-drift watch-along & film/TV breakdown editing pipeline / 零漂移影视陪看拉片自动剪辑 Skill",
+    "longDescription": "Turns full TV episodes or movies into synced watch-along breakdowns: 5.1 center-channel dialogue extraction, PySceneDetect shot alignment, first-time-viewer spoiler guards, mobile-readable X-Ray cards, local MLX Qwen3-TTS voiceover, Split-Master zero-drift FFmpeg rendering, and an offline browser review studio.",
+    "developerName": "rzr002",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/rzr002/watchalong-cut",
+    "defaultPrompt": [
+      "Run uv run python run_episode.py --demo to verify the zero-drift Split-Master pipeline offline.",
+      "Use watchalong-cut to structure a spoiler-free watch-along breakdown for my episode in inputs/ and output review.html."
+    ]
+  }
+}

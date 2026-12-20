@@ -1,0 +1,12 @@
+{
+  "name": "watchalong-cut",
+  "version": "0.1.0",
+  "description": "Zero-drift watch-along & film/TV breakdown editing skill + Split-Master FFmpeg pipeline.",
+  "author": {
+    "name": "rzr002"
+  },
+  "homepage": "https://github.com/rzr002/watchalong-cut",
+  "repository": "https://github.com/rzr002/watchalong-cut",
+  "license": "MIT",
+  "skills": "./skills"
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 840px;
+    height: 256px;
+    background: transparent;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    overflow: hidden;
+  }
+  .card {
+    width: 804px;
+    min-height: 216px;
+    margin: 18px;
+    padding: 20px 26px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, rgba(14, 18, 26, 0.94), rgba(24, 30, 42, 0.90));
+    border: 2px solid rgba(245, 196, 81, 0.65);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+    color: #f4f6fa;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 999px;
+    background: #f5c451;
+    color: #11151d;
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+  }
+  .source {
+    display: none;
+  }
+  .title {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1.2;
+    color: #ffffff;
+    margin-top: 4px;
+    letter-spacing: 0.3px;
+  }
+  .body {
+    font-size: 25px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: #e2eaf6;
+    margin-top: 6px;
+  }
+  .scores {
+    display: flex;
+    gap: 12px;
+    margin-top: 2px;
+  }
+  .pill {
+    padding: 5px 16px;
+    border-radius: 10px;
+    background: rgba(245, 196, 81, 0.16);
+    border: 1.5px solid rgba(245, 196, 81, 0.5);
+    color: #ffdc7d;
+    font-size: 20px;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div>
+      <div class="header">
+        <span class="badge" id="badge">{{BADGE}}</span>
+        <span class="source" id="source">{{SOURCE}}</span>
+      </div>
+      <div class="title" id="title">{{TITLE}}</div>
+      <div class="body" id="body">{{BODY}}</div>
+    </div>
+    <div class="scores" id="scores">{{SCORES}}</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "watchalong-cut",
+  "owner": {
+    "name": "rzr002"
+  },
+  "metadata": {
+    "description": "Zero-drift Split-Master watch-along & film/TV breakdown editing skill with first-time-viewer spoiler guards, mobile-readable X-Ray overlays, and local Apple Silicon voiceover."
+  },
+  "plugins": [
+    {
+      "name": "watchalong-cut",
+      "source": "./",
+      "description": "AI-driven watch-along breakdown pipeline and skill emitting synced 1080p30 MP4 + offline review.html."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "watchalong-cut",
+  "version": "0.1.0",
+  "description": "AI-driven watch-along and film/TV breakdown skill + zero-drift Split-Master FFmpeg pipeline. Includes first-time-viewer zero-spoiler gates, mobile-readable X-Ray cards, local MLX Qwen3-TTS batching, compliance filters, and single-segment hot re-render.",
+  "author": {
+    "name": "rzr002"
+  },
+  "homepage": "https://github.com/rzr002/watchalong-cut",
+  "repository": "https://github.com/rzr002/watchalong-cut",
+  "license": "MIT",
+  "keywords": [
+    "video-editing",
+    "ffmpeg",
+    "watch-along",
+    "film-breakdown",
+    "ai-agent-skill",
+    "apple-silicon",
+    "qwen3-tts",
+    "videotoolbox"
+  ],
+  "skills": "./skills"
+}

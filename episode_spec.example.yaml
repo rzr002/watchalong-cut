@@ -1,0 +1,114 @@
+schema_version: "1.0"
+
+series:
+  id: "fargo_s01"
+  title_zh: "冰血暴 第一季"
+  title_en: "Fargo (2014) S01"
+  persona: "懂行的损友（生活类比 + 冷幽默吐槽 + 写实门道拆解）"
+
+global_targets:
+  duration_min_range: [38.0, 45.0]
+  original_acting_ratio: [0.50, 0.70]
+  vo_teardown_ratio: [0.30, 0.50]
+  compress_speed_range: [1.25, 1.80]
+  min_beat_gap_sec: 0.60
+  max_pause_silence_sec: 2.50
+
+fingerprint_defense:
+  output_width: 1920
+  output_height: 1080
+  output_fps: 30
+  base_scale_crop_pct: 105
+  alt_punch_crop_pct: 112
+  max_uncut_clip_sec: 8.0
+  pitch_shift_semitones: 0.35
+  ambient_bed_db: -28.0
+  horizontal_mirror: false
+
+compliance_policy:
+  pre_impact_cut_frames: 2
+  blood_red_desat_pct: -90
+  corpse_desat_pct: -40
+  sfx_gore_duck_db: -15.0
+  asr_banned_lexicon:
+    "杀妻": "送老婆永久闭麦"
+    "锤杀": "五金工具物理超度"
+    "碎尸": "塞进园林农机销毁"
+    "分尸": "塞进园林农机销毁"
+    "虐杀": "狠活物理超度"
+    "自残": "原地硬核苦肉计"
+    "爆头": "当场下线领盒饭"
+    "枪杀": "当场下线领盒饭"
+    "血腥": "高能名场面"
+
+tts:
+  engine: "edge"           # "edge" (MVP default) | "indextts_mlx" | "silent_stub"
+  voice: "zh-CN-YunxiNeural"
+  rate: "+8%"
+  target_lufs: -14.0
+
+episode:
+  id: "fargo_s01e01"
+  episode_number: 1
+  episode_title: "The Crocodile's Dilemma"
+  input_video: "inputs/fargo_s01e01.mkv"
+  input_subtitle: null     # optional explicit .srt; auto-extracted from MKV or mlx-whisper fallback
+  publish_title_zh: "《“本剧纯属真实故事”：全美最窝囊保险员在医院随口说了一句话，当晚就有人帮他动了手｜冰血暴 01》"
+  cover_hook_text: "一句话逼出三条命"
+  cold_open_sec: 15
+  lore_sources:
+    fargo_wiki_url: "https://fargo.fandom.com/wiki/The_Crocodile%27s_Dilemma"
+    imdb_trivia_url: "https://www.imdb.com/title/tt3097534/trivia/"
+    reddit_json_url: "https://old.reddit.com/r/FargoTV/search.json?q=The+Crocodile%27s+Dilemma&restrict_sr=1&sort=top"
+    wikipedia_queries:
+      - "Richard Crafts"
+      - "Bemidji, Minnesota"
+      - "Minnesota nice"
+  keep_acting_anchors:
+    - "er_waiting_room_malvo_lester"
+    - "duluth_traffic_stop_gus_malvo"
+    - "sam_hess_street_bullying"
+    - "pearl_lester_basement_argument"
+    - "vern_molly_case_banter"
+  mandatory_risk_overrides:
+    - beat: "sam_hess_strip_club_kill"
+      risk_level: "impact_cutoff_2f"
+      secondary_risk: "nudity_blur"
+      audio_mode: "mute_licensed_music"
+    - beat: "pearl_basement_hammer"
+      risk_level: "impact_cutoff_2f"
+      secondary_risk: "blood_desat"
+      audio_mode: "fc_dialogue_ducked"
+    - beat: "vern_shotgun_shooting"
+      risk_level: "impact_cutoff_2f"
+      audio_mode: "fc_dialogue_ducked"
+    - beat: "lester_wall_headbash"
+      risk_level: "self_harm_skip"
+      audio_mode: "vo_only_ambient_bed"
+    - beat: "frozen_trunk_corpse"
+      risk_level: "corpse_cool"
+  xray_teardowns:
+    - after_anchor: "opening_true_story_card"
+      topic: "1986 Richard & Helle Crafts Woodchipper Case vs. Coen Hoax"
+      wiki_query: "Richard Crafts"
+      scorecard: { label_a: "案件真伪 1/5", label_b: "离谱写实 5/5" }
+    - after_anchor: "highway_trunk_escape"
+      topic: "Bemidji -25C Hypothermia & Midwest Deer-Crash Physics"
+      wiki_query: "Bemidji, Minnesota"
+      scorecard: { label_a: "低温致命 5/5", label_b: "光脚耐力 3/5" }
+    - after_anchor: "sam_hess_street_bullying"
+      topic: "Minnesota Nice Passive-Aggression & Small-Town Hierarchy"
+      wiki_query: "Minnesota nice"
+      scorecard: { label_a: "客套文化 5/5", label_b: "小城窒息 5/5" }
+    - after_anchor: "er_waiting_room_malvo_lester"
+      topic: "Rural Single-ER Triage Wait & $2k US Copay Irony"
+      wiki_query: "Emergency department"
+      scorecard: { label_a: "小城急诊 5/5", label_b: "街头策反 2/5" }
+    - after_anchor: "duluth_traffic_stop_gus_malvo"
+      topic: "City PD vs. County Sheriff vs. State Patrol Turf Split"
+      wiki_query: "Sheriff"
+      scorecard: { label_a: "警力碎片 5/5", label_b: "单刷查案 3/5" }
+    - after_anchor: "lester_wall_headbash"
+      topic: "Amateur Staging vs. Blood-Spatter & Defensive-Wound Forensics"
+      wiki_query: "Bloodstain pattern analysis"
+      scorecard: { label_a: "菜鸟慌乱 5/5", label_b: "骗过法医 1/5" }
